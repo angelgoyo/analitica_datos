@@ -38,7 +38,7 @@ Código y datos del proyecto de grado **«Modelo analítico para la detección d
 ├── results/tables/              # tablas de resultados del objetivo 2 (métricas por partición, Optuna, ablación, réplicas, Wilcoxon, variables retenidas, etc.)
 ├── results/tables_obj3/         # tablas de resultados del objetivo 3 (indicadores, relaciones, SHAP, validación)
 ├── results/experiments.csv      # una fila por corrida (modelo, hiperparámetros, métricas, semilla, versión)
-├── dashboard/                   # guía de Power BI, maquetas, capturas del tablero y hojas de validación de totales
+├── dashboard/                   # guía de Power BI, capturas del tablero y hojas de validación de totales
 ├── requirements.txt · LICENSE · DATA_LICENSE · CHANGELOG.md
 ```
 

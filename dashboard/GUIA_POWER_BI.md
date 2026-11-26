@@ -217,8 +217,6 @@ Los textos de definición (precisión, recall, falsas alarmas) se dejan sin cifr
 
 En la página 4, aclare en el visual que la contribución explica **por qué el modelo marca** y no demuestra una irregularidad. Una alerta es una señal para revisar, no una prueba de fraude.
 
-Las maquetas de cada página, con la posición de cada visual y de cada segmentador numerados, están en `dashboard/maquetas/` (una imagen por página y una lámina con todos los segmentadores). Son una referencia de diseño dibujada con las cifras del cuaderno; el aspecto final depende de Power BI.
-
 ### Segmentadores (filtros)
 
 | Segmentador | Campo | Control | Páginas | Tablas de hechos que filtra |

@@ -541,7 +541,6 @@ def guia_markdown(T, control):
     a("Los textos de definición (precisión, recall, falsas alarmas) se dejan sin cifras, para que no contradigan las tarjetas al cambiar la partición.\n")
     a("")
     a("En la página 4, aclare en el visual que la contribución explica **por qué el modelo marca** y no demuestra una irregularidad. Una alerta es una señal para revisar, no una prueba de fraude.\n")
-    a("Las maquetas de cada página, con la posición de cada visual y de cada segmentador numerados, están en `dashboard/maquetas/` (una imagen por página y una lámina con todos los segmentadores). Son una referencia de diseño dibujada con las cifras del cuaderno; el aspecto final depende de Power BI.\n")
     a("### Segmentadores (filtros)\n")
     a("| Segmentador | Campo | Control | Páginas | Tablas de hechos que filtra |\n|---|---|---|---|---|")
     a("| Año | `dim_fecha[anio]` | Mosaico, selección múltiple | 1, 2 y 5 (sincronizado) | `fact_solicitud`, `fact_validacion_sintetica` |")

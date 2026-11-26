@@ -7,7 +7,8 @@
 - `dashboard/GUIA_POWER_BI.md` (generada por `src/tablero.py`): descripción real de la página de validación, medidas y columnas calculadas que usa (solo sobre `fact_validacion_sintetica`, que no está relacionada con `fact_solicitud`) y estado de la verificación.
 - Cuaderno 03: el texto del mapa de calor ahora calcula el porcentaje de marcadas por producto y por región ponderado por solicitudes (de 4,9 % a 20,4 % por producto y de 6,7 % a 8,8 % por región), igual que las páginas 1 y 2 del tablero; antes promediaba las celdas de la matriz (5,2 % a 21,1 % y 8,0 % a 10,7 %). `results/resultados_obj3.json` actualizado.
 - Bitácora del objetivo 3: la decisión sobre el `.pbix` queda como adoptada.
-- Se agregó `.gitignore` (carpetas de salida, caché de Python y Jupyter).
+- Se agregó `.gitignore` (carpetas de salida, caché de Python y Jupyter y `dashboard/maquetas/`).
+- Las maquetas de diseño (`dashboard/maquetas/`) dejan de versionarse: ya no hacen falta con el tablero construido, el diseño final está en `dashboard/capturas/` y las maquetas siguen disponibles en la etiqueta `v0.3`.
 
 ## v0.3 — Entrega ACA 2 (objetivos específicos 2 y 3)
 
