@@ -1,0 +1,13 @@
+# Carpetas de salida que no se versionan
+Claude outputs/
+outputs/
+
+# Python y Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Maquetas de diseño: no se versionan (el diseño final está en dashboard/capturas/)
+dashboard/maquetas/

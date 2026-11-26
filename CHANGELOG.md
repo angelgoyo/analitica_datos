@@ -1,5 +1,14 @@
 # Registro de cambios
 
+## Posterior a v0.3 (rama `main`)
+
+- Tablero de cinco páginas construido en Power BI Desktop con las tablas de `data/dashboard/`; capturas de cada página en `dashboard/capturas/`.
+- Validación de totales contra Power BI: `dashboard/Validacion_totales_tablero_PowerBI.xlsx` con los 51 controles; 49 coinciden (al redondeo que muestra el tablero) y 2 no aplican, porque comparan dos archivos de Python entre sí.
+- `dashboard/GUIA_POWER_BI.md` (generada por `src/tablero.py`): descripción real de la página de validación, medidas y columnas calculadas que usa (solo sobre `fact_validacion_sintetica`, que no está relacionada con `fact_solicitud`) y estado de la verificación.
+- Cuaderno 03: el texto del mapa de calor ahora calcula el porcentaje de marcadas por producto y por región ponderado por solicitudes (de 4,9 % a 20,4 % por producto y de 6,7 % a 8,8 % por región), igual que las páginas 1 y 2 del tablero; antes promediaba las celdas de la matriz (5,2 % a 21,1 % y 8,0 % a 10,7 %). `results/resultados_obj3.json` actualizado.
+- Bitácora del objetivo 3: la decisión sobre el `.pbix` queda como adoptada.
+- Se agregó `.gitignore` (carpetas de salida, caché de Python y Jupyter).
+
 ## v0.3 — Entrega ACA 2 (objetivos específicos 2 y 3)
 
 ### Objetivo 2: modelado, validación y optimización
@@ -36,13 +45,12 @@
 
 ### Pendientes de esta versión
 
-- El `.pbix` y las capturas del tablero están en elaboración; con ellos se completa la columna de Power BI de la validación de totales.
 - Confirmar la reproducción de los cuadernos 02 y 03 en Google Colab.
 
 ### Publicación
 
 - La v0.3 se publicó en GitHub y se fusionó en `main`; las entregas quedaron marcadas con las etiquetas `v0.2` y `v0.3`. Licencias confirmadas: MIT para el código y CC BY 4.0 para los datos.
-- Supuestos por confirmar: modelo que alimenta el tablero (Isolation Forest sin etiquetas), variables del apartado 8.4.3 para el puntaje y cortes de los niveles de riesgo. Las medidas DAX no se pudieron ejecutar en Power BI desde el entorno de análisis.
+- Supuestos por confirmar: modelo que alimenta el tablero (Isolation Forest sin etiquetas), variables del apartado 8.4.3 para el puntaje y cortes de los niveles de riesgo. Las medidas DAX se verificaron en Power BI Desktop con la validación de totales (49 de 51 controles coinciden y 2 no aplican).
 
 ## v0.2 — Primera entrega formal (objetivo específico 1)
 

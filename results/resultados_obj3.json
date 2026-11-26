@@ -28,11 +28,11 @@
     },
     "fig_calor": {
       "titulo": "Concentración de solicitudes marcadas",
-      "texto": "El porcentaje de solicitudes marcadas va de 3,6 % (Bogotá, libre inversión) a 26,0 % (Santander, hipotecario); el global es 7,7 %. Por tipo de producto, el promedio va de 5,2 % (libre inversión) a 21,1 % (hipotecario); por región, de 8,0 % a 10,7 %. El producto con más marcas es también el de mayor monto solicitado promedio, de modo que el modelo tiende a marcar montos altos; conviene leer el puntaje dentro de cada producto. Con pocas solicitudes por celda, las diferencias pequeñas pueden deberse al azar; el mapa sirve para priorizar la revisión y no para concluir sobre una región o un producto."
+      "texto": "El porcentaje de solicitudes marcadas va de 3,6 % (Bogotá, libre inversión) a 26,0 % (Santander, hipotecario); el global es 7,7 %. Por tipo de producto, el porcentaje de marcadas va de 4,9 % (libre inversión) a 20,4 % (hipotecario); por región, de 6,7 % a 8,8 %. El producto con más marcas es también el de mayor monto solicitado promedio, de modo que el modelo tiende a marcar montos altos; conviene leer el puntaje dentro de cada producto. Con pocas solicitudes por celda, las diferencias pequeñas pueden deberse al azar; el mapa sirve para priorizar la revisión y no para concluir sobre una región o un producto."
     },
     "tab_validacion": {
       "titulo": "Validación de totales entre la fuente y las tablas del tablero",
-      "texto": "De 51 controles, 51 coinciden con la fuente; la mayor diferencia absoluta es 4.9e-07. Los controles cubren los registros de cada tabla de hechos, los 18 indicadores (K01 a K18) y los desgloses por región, producto, canal, estado y año. Falta el último paso, que solo puede hacer el equipo: escribir en el archivo de Excel los valores que muestre Power BI y comprobar que la diferencia sea cero."
+      "texto": "De 51 controles, 51 coinciden con la fuente; la mayor diferencia absoluta es 4.9e-07. Los controles cubren los registros de cada tabla de hechos, los 18 indicadores (K01 a K18) y los desgloses por región, producto, canal, estado y año. El último paso se hace en Power BI: escribir en el archivo de Excel los valores que muestre el tablero y comprobar que la diferencia sea cero (versión diligenciada: dashboard/Validacion_totales_tablero_PowerBI.xlsx)."
     },
     "tab_verdad": {
       "titulo": "Validación del puntaje con la verdad sintética",
@@ -44,14 +44,14 @@
     }
   },
   "entorno": {
-    "numpy": "2.5.3",
-    "pandas": "3.0.5",
+    "numpy": "2.4.4",
+    "pandas": "3.0.3",
     "scipy": "1.18.1",
     "sklearn": "1.9.1",
     "matplotlib": "3.11.2",
     "shap": "0.54.1",
     "openpyxl": "3.1.5",
-    "python": "3.13.18"
+    "python": "3.13.7"
   },
   "tablas_dashboard": [
     "dim_canal.csv",

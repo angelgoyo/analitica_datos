@@ -374,8 +374,8 @@ def tabla_kpis():
 # --------------------------------------------------------------------------
 def validacion_totales(T, root, tolerancia=1e-6, T_ref=None):
     """Compara el valor de cada control en la FUENTE (archivos del repositorio) con el de las tablas
-    del tablero (leídas de los CSV). La columna `valor_power_bi` queda vacía para que el equipo la
-    complete con lo que muestre Power BI; la diferencia esperada es cero."""
+    del tablero (leídas de los CSV). La columna `valor_power_bi` queda vacía para completarla
+    con lo que muestre Power BI; la diferencia esperada es cero."""
     raw = pd.read_csv(root / "data" / "raw" / "dataset_creditos_sinteticos.csv", encoding="utf-8-sig")
     lim = pd.read_csv(root / "data" / "processed" / "solicitudes_limpias.csv", encoding="utf-8-sig")
     mat = pd.read_csv(root / "data" / "processed" / "matriz_solicitud.csv", encoding="utf-8-sig")
@@ -468,7 +468,7 @@ def guia_markdown(T, control):
     L = []
     a = L.append
     a("# Guía para armar el tablero de monitoreo en Power BI Desktop\n")
-    a("Esta guía acompaña al cuaderno `notebooks/03_objetivo3_tablero.ipynb`. El cuaderno deja listas las tablas del modelo dimensional (`data/dashboard/*.csv`), las medidas DAX y la hoja de validación de totales; el archivo `.pbix` lo arma el equipo con Power BI Desktop porque no se puede construir desde el entorno de análisis. Todo es un **prototipo sobre datos sintéticos**: no hay conexión con sistemas productivos ni alertas en tiempo real.\n")
+    a("Esta guía acompaña al cuaderno `notebooks/03_objetivo3_tablero.ipynb`. El cuaderno deja listas las tablas del modelo dimensional (`data/dashboard/*.csv`), las medidas DAX y la hoja de validación de totales; el archivo `.pbix` se construye con Power BI Desktop, porque no se puede generar desde el entorno de análisis. Todo es un **prototipo sobre datos sintéticos**: no hay conexión con sistemas productivos ni alertas en tiempo real.\n")
     a("> **Supuestos pendientes de confirmar con el tutor y el profesor:** el puntaje del tablero usa Isolation Forest sin etiquetas con las variables del apartado 8.4.3 (ver bitácora del cuaderno, sección 10). Si se cambia el modelo, se vuelve a ejecutar el cuaderno y se recargan los CSV; las medidas no cambian.\n")
     a("## 1. Cargar las tablas\n")
     a("1. **Inicio → Obtener datos → Texto o CSV** y cargue los 13 archivos de `data/dashboard/` (codificación UTF-8). Elija **Transformar datos** y revise los tipos de dato:\n")
@@ -505,7 +505,40 @@ def guia_markdown(T, control):
     a("| 2. Concentración | Matriz región × tipo de producto con `% de solicitudes marcadas` y formato condicional de escala de color; segmentadores de región, producto, canal y año | `dim_region`, `dim_producto`, `dim_canal`, `dim_fecha` |")
     a("| 3. Funcionarios | Tabla con funcionario, nivel, puntaje, tasa de aprobación, tasa de excepciones, tiempo de respuesta, razón monto/ingreso y % marcadas, ordenada por puntaje; tarjetas `Funcionarios evaluados`, `Funcionarios en riesgo alto o crítico`, `% de funcionarios en riesgo alto o crítico` y `Puntaje de riesgo promedio (funcionarios)`; barras de funcionarios por nivel; segmentadores de nivel de riesgo y de funcionario | `fact_funcionario_riesgo`, `dim_funcionario` |")
     a("| 4. Explicación | Barras de `fact_shap_global[importancia_marcadas]` por `dim_variable[descripcion]` (filtro `nivel_explicacion` = solicitud) y, al elegir un funcionario, barras de `fact_shap_funcionario[contribucion]` por variable (filtro `nivel_explicacion` = funcionario); columnas `Variable 1/2/3` en la tabla | `fact_shap_global`, `fact_shap_funcionario`, `dim_variable` |")
-    a("| 5. Validación sintética | `Precisión de las marcas` y `Recall de las marcas`, tabla de `tipo_anomalia` por marcada y segmentadores de partición, año, región y producto. Rotule la página: «Solo prototipo: usa la verdad conocida del dataset sintético» | `fact_validacion_sintetica` |")
+    a("| 5. Validación sintética | Tarjetas `Precisión de las marcas`, `Recall de las marcas`, `Solicitudes marcadas`, `Anómalas detectadas` (texto «88 de 227») y `Falsas alarmas` (con su porcentaje); tabla y barras por `tipo_anomalia` (rotulado) con solicitudes, marcadas y % marcadas; matriz de aciertos y errores (clase real × resultado de la marca); cuadro «Cómo leer esta página»; segmentadores de año, región, producto y partición (por defecto «Prueba»). Rotule la página: «Prototipo con datos sintéticos · Una marca no prueba fraude» | `fact_validacion_sintetica` (solo esta tabla: no está relacionada con `fact_solicitud`) |")
+    a("")
+    a("#### Medidas y columnas de la página de validación\n")
+    a("`fact_validacion_sintetica` y `fact_solicitud` no están relacionadas entre sí, por lo que los visuales de la página 5 deben usar **solo** medidas y columnas de `fact_validacion_sintetica`; una medida de `fact_solicitud` repetiría el mismo valor en todas las filas y la partición no la filtraría. Con la partición en «Prueba» los valores son precisión 37,45 %, recall 38,77 %, 235 marcadas, 88 de 227 anomalías detectadas y 147 falsas alarmas (5,60 %).\n")
+    a("```dax\n"
+      "Solicitudes (validación) = COUNTROWS(fact_validacion_sintetica)\n"
+      "Marcadas (validación) = SUM(fact_validacion_sintetica[marcada])\n"
+      "% marcadas (validación) = DIVIDE([Marcadas (validación)], [Solicitudes (validación)])\n"
+      "Anómalas reales = SUM(fact_validacion_sintetica[es_anomalia])\n"
+      "Anómalas detectadas = CALCULATE(COUNTROWS(fact_validacion_sintetica), fact_validacion_sintetica[marcada] = 1, fact_validacion_sintetica[es_anomalia] = 1)\n"
+      "Falsas alarmas = CALCULATE(COUNTROWS(fact_validacion_sintetica), fact_validacion_sintetica[marcada] = 1, fact_validacion_sintetica[es_anomalia] = 0)\n"
+      "Anómalas detectadas (texto) = [Anómalas detectadas] & \" de \" & [Anómalas reales]\n"
+      "Falsas alarmas (texto) = [Falsas alarmas] & \" (\" & FORMAT(DIVIDE([Falsas alarmas], [Solicitudes (validación)] - [Anómalas reales]), \"0.00%\") & \")\"\n"
+      "```\n")
+    a("Columnas calculadas en `fact_validacion_sintetica` para rotular la matriz y el gráfico (sin 0 ni 1):\n")
+    a("```dax\n"
+      "Clase real = IF(fact_validacion_sintetica[es_anomalia] = 1, \"Anomalía real\", \"Sin anomalía\")\n"
+      "Resultado de la marca = IF(fact_validacion_sintetica[marcada] = 1, \"Marcada\", \"No marcada\")\n"
+      "Tipo de anomalía (rotulado) = IF(fact_validacion_sintetica[tipo_anomalia] = \"Ninguna\", \"Sin anomalía (falsas alarmas)\", fact_validacion_sintetica[tipo_anomalia])\n"
+      "Grupo de la barra = IF(fact_validacion_sintetica[tipo_anomalia] = \"Ninguna\", \"Falsas alarmas\", \"Anomalías detectadas\")\n"
+      "```\n")
+    a("Para colorear la matriz de aciertos y errores (azul: anomalía detectada; gris: sin anomalía y no marcada; ámbar: error), use una medida de color en **Formato condicional → Color de fondo → Valor del campo**:\n")
+    a("```dax\n"
+      "Color de celda (matriz) =\n"
+      "VAR clase = SELECTEDVALUE(fact_validacion_sintetica[Clase real])\n"
+      "VAR marca = SELECTEDVALUE(fact_validacion_sintetica[Resultado de la marca])\n"
+      "RETURN SWITCH(TRUE(),\n"
+      "    clase = \"Anomalía real\" && marca = \"Marcada\", \"#D6E6F2\",\n"
+      "    clase = \"Anomalía real\" && marca = \"No marcada\", \"#FDEFC9\",\n"
+      "    clase = \"Sin anomalía\" && marca = \"Marcada\", \"#FDEFC9\",\n"
+      "    clase = \"Sin anomalía\" && marca = \"No marcada\", \"#EEF1F4\",\n"
+      "    BLANK())\n"
+      "```\n")
+    a("Los textos de definición (precisión, recall, falsas alarmas) se dejan sin cifras, para que no contradigan las tarjetas al cambiar la partición.\n")
     a("")
     a("En la página 4, aclare en el visual que la contribución explica **por qué el modelo marca** y no demuestra una irregularidad. Una alerta es una señal para revisar, no una prueba de fraude.\n")
     a("Las maquetas de cada página, con la posición de cada visual y de cada segmentador numerados, están en `dashboard/maquetas/` (una imagen por página y una lámina con todos los segmentadores). Son una referencia de diseño dibujada con las cifras del cuaderno; el aspecto final depende de Power BI.\n")
@@ -521,11 +554,11 @@ def guia_markdown(T, control):
     a("")
     a("Configuración: cree año, región y producto en la página 1, cópielos a las páginas 2 y 5 y use **Vista → Sincronizar segmentadores**. En **Formato → Editar interacciones**, desactive la respuesta al segmentador de región en el gráfico de barras por región (página 1) y la respuesta al segmentador de nivel en el gráfico de funcionarios por nivel (página 3). Los segmentadores de región, producto y año **no** cambian los indicadores de funcionarios (K12 a K16), porque esas tablas no tienen esos campos. Para validar los totales con la hoja de Excel, limpie todos los segmentadores.\n")
     a("## 6. Validar los totales\n")
-    a("1. Abra `dashboard/Validacion_totales_tablero.xlsx` (hoja «Validación de totales»).\n2. En Power BI, sin filtros, cree una tarjeta con cada medida de la columna «Medida» y escriba el valor en la columna H.\n3. Para los desgloses (región, producto, canal, estado y año), use una tabla con la dimensión en las filas y `Total de solicitudes`.\n4. Las columnas I y J se calculan solas: la diferencia debe ser cero y el resultado «Coincide». Si algún control dice «Revisar», revise primero relaciones, tipos de dato y filtros activos.\n5. Tome una captura de la hoja ya diligenciada para el anexo del informe.\n")
+    a("1. Abra `dashboard/Validacion_totales_tablero.xlsx` (hoja «Validación de totales»). La versión ya diligenciada con los valores de Power BI está en `dashboard/Validacion_totales_tablero_PowerBI.xlsx` y no se sobrescribe al volver a ejecutar el cuaderno.\n2. En Power BI, sin filtros, cree una tarjeta con cada medida de la columna «Medida» y escriba el valor en la columna H.\n3. Para los desgloses (región, producto, canal, estado y año), use una tabla con la dimensión en las filas y `Total de solicitudes`.\n4. Las columnas I y J se calculan solas: la diferencia debe ser cero y el resultado «Coincide». Si algún control dice «Revisar», revise primero relaciones, tipos de dato y filtros activos.\n5. Tome una captura de la hoja ya diligenciada para el anexo del informe.\n")
     a("## 7. Capturas para el informe\n")
-    a("Tome una captura de cada página (1 a 5) y de la hoja de validación diligenciada. Para cada una, el informe necesita título, fuente («Elaboración propia con datos sintéticos»), y una interpretación debajo. No copie cifras a mano: tómelas de `results/tables_obj3/tablero_*.csv`.\n")
+    a("Las capturas de las cinco páginas están en `dashboard/capturas/` (con los segmentadores sin filtrar, la partición en «Prueba» en la página 5 y el funcionario 95 en la 4). Para repetirlas, exporte el tablero a PDF (**Archivo → Exportar → Exportar a PDF**). Tome también una captura de la hoja de validación diligenciada. Para cada una, el informe necesita título, fuente («Elaboración propia con datos sintéticos»), y una interpretación debajo. No copie cifras a mano: tómelas de `results/tables_obj3/tablero_*.csv`.\n")
     a("## 8. Qué verificó el cuaderno y qué no\n")
     a(f"- Verificado: las {len(RELACIONES)} relaciones no tienen filas huérfanas, las claves son únicas, y las medidas calculadas con el equivalente en Python coinciden con la fuente (hoja «Validación de totales», columnas D a G). La explicación SHAP cumple la aditividad con error del orden de {control['error_aditividad_shap_solicitud']:.0e}.")
-    a("- **No verificado:** la sintaxis DAX y los visuales no se pudieron ejecutar en Power BI desde el entorno de análisis. Por eso la validación final (columnas H a J) la hace el equipo.")
+    a("- Verificado en Power BI: el tablero se construyó en Power BI Desktop y los 51 controles se compararon con lo que muestra: 49 coinciden (al redondeo que muestra el tablero) y 2 no aplican, porque comparan dos archivos de Python entre sí (`dashboard/Validacion_totales_tablero_PowerBI.xlsx`). Al leer los valores, ponga las unidades de visualización de las tarjetas en «Ninguna» para que no aparezcan abreviados (K, M, bn).")
     a("- El tablero muestra datos sintéticos; sus resultados no permiten concluir sobre el desempeño en una entidad real.")
     return "\n".join(L) + "\n"
