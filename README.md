@@ -51,12 +51,12 @@ Los cuadernos se ejecutan en este orden. Cada uno clona este repositorio por sí
 | Cuaderno | Colab | Tiempo aproximado |
 |---|---|---|
 | 01 | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/angelgoyo/analitica_datos/blob/main/notebooks/01_objetivo1_dataset_ETL_EDA_FE.ipynb) | menos de 1 minuto |
-| 02 | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/angelgoyo/analitica_datos/blob/main/notebooks/02_objetivo2_modelos.ipynb) | unos 33 minutos con 2 núcleos |
+| 02 | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/angelgoyo/analitica_datos/blob/main/notebooks/02_objetivo2_modelos.ipynb) | unos 60 minutos con 2 núcleos |
 | 03 | [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/angelgoyo/analitica_datos/blob/main/notebooks/03_objetivo3_tablero.ipynb) | unos 2 minutos |
 
 1. Se abre el cuaderno con el botón de la tabla y se usa el menú **Entorno de ejecución → Ejecutar todo**.
 2. **Cuaderno 01.** Al final debe aparecer «Todas las comprobaciones pasaron.» y, en la celda que regenera el dataset, «Coincide con el original: True». Regenera `data/processed/`, `docs/figuras/`, `docs/tablas/` y `results/resultados_obj1.json`.
-3. **Cuaderno 02.** Instala Optuna, XGBoost, LightGBM, CatBoost e imbalanced-learn. La mayor parte del tiempo corresponde a la optimización con Optuna; las 30 réplicas del generador agregan unos 2 a 3 minutos. Deja las tablas en `results/tables/`, las figuras en `docs/figuras/` y el registro de corridas en `results/experiments.csv`.
+3. **Cuaderno 02.** Instala Optuna, XGBoost, LightGBM, CatBoost e imbalanced-learn. La mayor parte del tiempo corresponde a la optimización con Optuna; las 30 réplicas del generador agregan unos 2 a 3 minutos y la prueba de robustez frente a la semilla de la partición (sección 14.1, 30 particiones con Optuna repetida para dos modelos), unos 25 minutos. Deja las tablas en `results/tables/`, las figuras en `docs/figuras/` y el registro de corridas en `results/experiments.csv`.
 4. **Cuaderno 03.** Instala `shap` y `openpyxl`. Deja las tablas para Power BI en `data/dashboard/`, los resultados en `results/tables_obj3/`, la hoja `dashboard/Validacion_totales_tablero.xlsx` y la guía `dashboard/GUIA_POWER_BI.md`. El tablero se construye en Power BI Desktop con esas tablas; las capturas de sus cinco páginas están en `dashboard/capturas/` y la validación de totales diligenciada con los valores de Power BI, en `dashboard/Validacion_totales_tablero_PowerBI.xlsx` (esta hoja no se sobrescribe al volver a ejecutar el cuaderno).
 5. Para descargar los resultados: panel de archivos de Colab → carpeta `proyecto` → clic derecho → Descargar.
 

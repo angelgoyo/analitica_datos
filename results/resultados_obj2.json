@@ -98,6 +98,14 @@
     "fig_obj2_est": {
       "titulo": "Estabilidad temporal de las anomalías y de su detección",
       "texto": "La proporción de anómalas va de 6,8 % a 9,5 % en los 7 años; la prueba de homogeneidad da un valor p de 0,263. La correlación de Spearman entre año y prevalencia es -0,86 (valor p 0,01), calculada con solo 7 puntos y con 2026 incompleto: sugiere una tendencia que debe leerse con cautela, porque la prueba de homogeneidad por año no la confirma. El F1 del modelo base por año oscila entre 0,42 y 0,62; con pocas anómalas por año, esas diferencias no son concluyentes."
+    },
+    "robustez_particion": {
+      "titulo": "Sensibilidad a la semilla de la partición 70/30",
+      "texto": "Con los hiperparámetros fijos, DBSCAN superó a Isolation Forest en 30 de 30 particiones y al modelo base en 30 (diferencias medianas de 0,148 y 0,073). Al reajustar los hiperparámetros con cada partición, las cifras fueron 29 y 27 de 30 (diferencias medianas de 0,138 y 0,063). El eps hallado por Optuna coincidió con el de la partición original en 25 de 30 particiones y varió entre 5,70 y 5,90."
+    },
+    "fig_obj2_robustez": {
+      "titulo": "F1 de la clase anómala en 30 particiones 70/30",
+      "texto": "Las medianas con hiperparámetros fijos fueron 0,54 (modelo base), 0,47 (Isolation Forest), 0,61 (DBSCAN) y 0,43 (autoencoder). El rango de DBSCAN fue de 0,54 a 0,67, frente a 0,40 a 0,50 en Isolation Forest."
     }
   },
   "entorno": {
@@ -239,6 +247,19 @@
       "Funcionario frente a solicitud: Autoencoder"
     ]
   },
+  "robustez_particion": {
+    "semillas": [
+      1,
+      30
+    ],
+    "dbscan_supera_if_fijos": 30,
+    "dbscan_supera_base_fijos": 30,
+    "dbscan_supera_if_reajustados": 29,
+    "dbscan_supera_base_reajustados": 27,
+    "particiones_con_mismo_eps": 25,
+    "eps_min": 5.698469223877077,
+    "eps_max": 5.897575794718859
+  },
   "mejor_modelo_global": "lightgbm",
   "tablas_generadas": [
     "ablacion_desbalance.csv",
@@ -266,6 +287,9 @@
     "resultados_prueba.csv",
     "resumen_modelos.csv",
     "resumen_validacion.csv",
+    "robustez_semilla_particion.csv",
+    "robustez_semilla_particion_contrastes.csv",
+    "robustez_semilla_particion_resumen.csv",
     "segmentos_contrastes.csv",
     "segmentos_producto_region.csv",
     "sensibilidad_contaminacion.csv",
@@ -278,9 +302,10 @@
     "fig_obj2_estabilidad_temporal.png",
     "fig_obj2_mejor_modelo.png",
     "fig_obj2_replicas.png",
+    "fig_obj2_robustez_particion.png",
     "fig_obj2_segmentos.png"
   ],
-  "n_corridas_registradas": 328,
+  "n_corridas_registradas": 508,
   "mejores_hiperparametros": {
     "z_base": {},
     "isolation_forest": {

@@ -806,3 +806,43 @@ def evaluar_replica(semilla, hiper, carpeta, root):
         pred, sc = evaluar_funcionario(nom, HIPER_FUNCIONARIO[nom], Zf, yf)
         fila[f"fun_{nom}"] = f1_score(yf, pred, zero_division=0)
     return fila
+
+
+# --------------------------------------------------------------------------
+# 9. Sensibilidad a la semilla de la partición 70/30
+# --------------------------------------------------------------------------
+REAJUSTADOS = ["isolation_forest", "dbscan"]      # modelos que se vuelven a optimizar en cada partición
+
+
+def evaluar_semilla_particion(semilla, mejores, X, y, n_trials=20, reajustar=REAJUSTADOS):
+    """Repite la partición 70/30 con otra semilla y evalúa los cuatro modelos del núcleo en esa prueba.
+
+    Solo cambia la semilla de la partición (la de los modelos y la de Optuna siguen en 42).
+    Dos variantes por modelo:
+      * `fijos`: los hiperparámetros hallados con la partición de la semilla 42. Es la variante que mide
+        la estabilidad del corte, pero es optimista, porque las filas de prueba de otra semilla pudieron
+        usarse para elegir esos hiperparámetros.
+      * `reajustados`: Optuna se ejecuta de nuevo solo con el entrenamiento de esa partición (mismo
+        número de pruebas, muestreador y pliegues internos que en el dataset principal). Se aplica a los
+        modelos de `reajustar`; no hay hiperparámetros que ajustar en el modelo base.
+    """
+    tr, te = particion_prueba(len(y), y, semilla=semilla)
+    Xtr, ytr = X.iloc[tr].reset_index(drop=True), y[tr]
+    Xte, yte = X.iloc[te].reset_index(drop=True), y[te]
+    fila = {"semilla_particion": int(semilla), "n_prueba": int(len(te)), "anomalas_prueba": int(yte.sum())}
+    for nom in NUCLEO:
+        m, *_ = ajustar_y_evaluar(nom, mejores[nom], Xtr, ytr, Xte, yte, True)
+        for k, v in (("f1", m["f1_anomalia"]), ("precision", m["precision"]), ("recall", m["recall"]), ("auc_pr", m["auc_pr"])):
+            fila[f"fijos_{nom}_{k}"] = v
+        if nom in reajustar:
+            p, *_ = optimizar(nom, Xtr, ytr, n_trials=n_trials, fe=True, semilla=SEED)
+            m, *_ = ajustar_y_evaluar(nom, p, Xtr, ytr, Xte, yte, True)
+            for k, v in (("f1", m["f1_anomalia"]), ("precision", m["precision"]), ("recall", m["recall"]), ("auc_pr", m["auc_pr"])):
+                fila[f"reajustados_{nom}_{k}"] = v
+            for pk, pv in p.items():
+                fila[f"param_{nom}_{pk}"] = float(pv)
+    # el modelo base no tiene hiperparámetros: su resultado es el mismo en ambas variantes
+    for k in ("f1", "precision", "recall", "auc_pr"):
+        fila[f"reajustados_z_base_{k}"] = fila[f"fijos_z_base_{k}"]
+        fila[f"reajustados_autoencoder_{k}"] = float("nan")
+    return fila

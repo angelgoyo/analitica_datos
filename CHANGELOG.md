@@ -2,6 +2,7 @@
 
 ## Posterior a v0.3 (rama `main`)
 
+- Ajustes por la revisión del profesor al ACA 2: nueva sección 14.1 del cuaderno 02 (sensibilidad de la comparación a la semilla de la partición 70/30: 30 particiones, con hiperparámetros fijos y reajustados con Optuna para Isolation Forest y DBSCAN); función `evaluar_semilla_particion` en `src/modelado.py`; tablas `robustez_semilla_particion*.csv` y figura `fig_obj2_robustez_particion.png`; el cuaderno 02 pasa a durar unos 60 minutos.
 - Tablero de cinco páginas construido en Power BI Desktop con las tablas de `data/dashboard/`; capturas de cada página en `dashboard/capturas/`.
 - Validación de totales contra Power BI: `dashboard/Validacion_totales_tablero_PowerBI.xlsx` con los 51 controles; 49 coinciden (al redondeo que muestra el tablero) y 2 no aplican, porque comparan dos archivos de Python entre sí.
 - `dashboard/GUIA_POWER_BI.md` (generada por `src/tablero.py`): descripción real de la página de validación, medidas y columnas calculadas que usa (solo sobre `fact_validacion_sintetica`, que no está relacionada con `fact_solicitud`) y estado de la verificación.

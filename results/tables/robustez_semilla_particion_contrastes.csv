@@ -1,0 +1,5 @@
+﻿Variante,Comparación,Particiones en que DBSCAN supera,Particiones,Diferencia mediana,Diferencia mínima,Diferencia máxima,"Valor p (una cola, indicativo)"
+Hiperparámetros fijos (semilla 42),DBSCAN frente a Isolation Forest,30,30,0.14764250304002483,0.0735507246376812,0.21655730466303158,9.313225746154785e-10
+Hiperparámetros fijos (semilla 42),DBSCAN frente a Modelo base,30,30,0.07285305269899489,0.01034727143869596,0.14971450427560573,9.313225746154785e-10
+Hiperparámetros reajustados por partición,DBSCAN frente a Isolation Forest,29,30,0.13812831577508852,-0.020905231820938286,0.20847880299251864,1.862645149230957e-09
+Hiperparámetros reajustados por partición,DBSCAN frente a Modelo base,27,30,0.06283758361778652,-0.07525866077656368,0.14971450427560573,1.1743977665901184e-06

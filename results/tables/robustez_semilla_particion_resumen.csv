@@ -1,0 +1,8 @@
+﻿Variante,Modelo,F1 mediano,Rango intercuartil,Mínimo,Máximo,Particiones
+Hiperparámetros fijos (semilla 42),Modelo base: valor Z ≥ 3,0.5356379469587017,0.527 a 0.553,0.5033467202141901,0.6090775988286969,30
+Hiperparámetros fijos (semilla 42),Isolation Forest,0.46645461640379693,0.448 a 0.483,0.397196261682243,0.5,30
+Hiperparámetros fijos (semilla 42),DBSCAN,0.6127683851360988,0.593 a 0.634,0.5397590361445783,0.6697459584295612,30
+Hiperparámetros fijos (semilla 42),Autoencoder,0.4320728291316527,0.403 a 0.452,0.3725055432372505,0.5064935064935064,30
+Hiperparámetros reajustados por partición,Modelo base: valor Z ≥ 3,0.5356379469587017,0.527 a 0.553,0.5033467202141901,0.6090775988286969,30
+Hiperparámetros reajustados por partición,Isolation Forest,0.46859951663607785,0.452 a 0.490,0.4,0.5311203319502075,30
+Hiperparámetros reajustados por partición,DBSCAN,0.6089798078168012,0.580 a 0.626,0.4491978609625668,0.6697459584295612,30
