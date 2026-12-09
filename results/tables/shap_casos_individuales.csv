@@ -1,0 +1,21 @@
+﻿caso,id_solicitante,puntaje_riesgo,orden,variable,descripcion,valor,valor_estandarizado,contribucion
+Monto desproporcionado vs. ingreso,5809,99.95488721804512,1,razon_cuota_capacidad,Cuota estimada sobre capacidad residual,20.0421970859844,4.793443001181135,0.9675136047663907
+Monto desproporcionado vs. ingreso,5809,99.95488721804512,2,razon_cuota_ingreso,Cuota estimada sobre ingreso,6.542208265745572,10.329714563818078,0.9151635225062645
+Monto desproporcionado vs. ingreso,5809,99.95488721804512,3,z_monto_vs_historial_func,Monto frente a su propio historial (Z),,3.6167159938759434,0.9002781421007986
+Monto desproporcionado vs. ingreso,5809,99.95488721804512,4,razon_monto_ingreso,Monto solicitado sobre ingreso mensual,52.337666125964574,2.8240620146509725,0.6077590107017282
+Monto desproporcionado vs. ingreso,5809,99.95488721804512,5,cuota_estimada,Cuota mensual estimada,12155933.25,3.467056531401446,0.38829489390273697
+Funcionario con aprobación atípica,4210,99.78947368421052,1,z_pares_tasa_excepciones,Tasa de excepciones frente a sus pares (Z),,4.8873667347392695,0.9322479426338199
+Funcionario con aprobación atípica,4210,99.78947368421052,2,edad,Edad del solicitante,63.0,2.660162675912384,0.5006433690340448
+Funcionario con aprobación atípica,4210,99.78947368421052,3,z_pares_tasa_aprobacion,Tasa de aprobación frente a sus pares (Z),,3.0403774617656447,0.4595825878540171
+Funcionario con aprobación atípica,4210,99.78947368421052,4,antiguedad_laboral,Antigüedad laboral,24.0,2.029355441996436,0.38469618638544467
+Funcionario con aprobación atípica,4210,99.78947368421052,5,gastos_mensuales,Gastos mensuales del solicitante,500000.0,-2.3366032899028353,0.3292264997271526
+Tiempo de respuesta excesivo,8774,99.35338345864662,1,tiempo_respuesta_dias,Días que tardó el funcionario en responder,69.0,6.913933101809957,1.179762631059797
+Tiempo de respuesta excesivo,8774,99.35338345864662,2,antiguedad_laboral,Antigüedad laboral,23.0,1.891630910280226,0.35375811774891386
+Tiempo de respuesta excesivo,8774,99.35338345864662,3,razon_monto_ingreso,Monto solicitado sobre ingreso mensual,35.67917548540489,2.2980031560976877,0.3452402959274496
+Tiempo de respuesta excesivo,8774,99.35338345864662,4,razon_cuota_capacidad,Cuota estimada sobre capacidad residual,4.666815884059804,2.102081709269806,0.32499862000343366
+Tiempo de respuesta excesivo,8774,99.35338345864662,5,z_pares_tiempo,Tiempo de respuesta frente a sus pares (Z),,-1.848881717354909,0.31489889433019064
+Falsa alarma (solicitud normal marcada),2394,99.96992481203007,1,razon_cuota_capacidad,Cuota estimada sobre capacidad residual,433.6412645590682,11.0053519073527,1.3168740603551046
+Falsa alarma (solicitud normal marcada),2394,99.96992481203007,2,capacidad_residual,Ingreso menos gastos mensuales,601.0,-3.3249692287758257,0.5727089985373122
+Falsa alarma (solicitud normal marcada),2394,99.96992481203007,3,razon_gasto_ingreso,Gastos sobre ingreso,0.9995287804587372,2.2486165240575553,0.5493696318434083
+Falsa alarma (solicitud normal marcada),2394,99.96992481203007,4,antiguedad_laboral,Antigüedad laboral,28.0,2.5802535688612775,0.4827193887267751
+Falsa alarma (solicitud normal marcada),2394,99.96992481203007,5,z_pares_tasa_aprobacion,Tasa de aprobación frente a sus pares (Z),,-2.468646140156886,0.4362069323804376

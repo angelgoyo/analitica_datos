@@ -1,0 +1,4 @@
+﻿modelo,importancia_shap,spearman,valor_p,coinciden_top5,coinciden_top10
+Isolation Forest (tablero),contribución media en solicitudes marcadas,0.13076923076923078,0.5332474737633855,2,6
+LightGBM,media del valor absoluto,0.29846641988365935,0.019470400752040633,3,7
+Isolation Forest (tablero),media del valor absoluto en todas las solicitudes,-0.2538461538461539,0.22079018035439146,0,2

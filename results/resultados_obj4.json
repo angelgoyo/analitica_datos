@@ -1,0 +1,395 @@
+{
+  "version_codigo": "v1.0",
+  "semilla": 42,
+  "n_bootstrap": 2000,
+  "interpretaciones": {
+    "modelos_finales": {
+      "titulo": "Modelos finales en la prueba",
+      "texto": "Los resultados de los modelos de la batería coinciden con los del cuaderno 02. El Isolation Forest del tablero obtuvo un F1 de 0,381 y LightGBM, de 0,928."
+    },
+    "friedman": {
+      "titulo": "Comparación estadística de modelos",
+      "texto": "La prueba de Friedman rechazó la igualdad de los 15 modelos (χ² = 136,5, p = 3.5e-22) y de los 5 centrales (χ² = 37,8, p = 1.2e-07). Entre los 5 centrales, los rangos medios fueron: LightGBM 1,00, DBSCAN 2,00, Modelo base: valor Z ≥ 3 3,10, Isolation Forest 4,10, Autoencoder 4,80. La diferencia crítica de Nemenyi fue 1,93. Con la corrección de Holm, las 6 de 6 comparaciones planeadas fueron significativas."
+    },
+    "ic": {
+      "titulo": "Intervalos de confianza del F1",
+      "texto": "Con el IC del 95 %, el F1 en la prueba fue 0,528 (0,483 a 0,570) en el modelo base, 0,381 (0,324 a 0,436) en el Isolation Forest del tablero, 0,600 (0,543 a 0,656) en DBSCAN y 0,928 (0,901 a 0,952) en LightGBM. La diferencia de F1 con el modelo base fue 0,073 en DBSCAN (IC 0,021 a 0,128), -0,147 en el Isolation Forest del tablero (IC -0,209 a -0,089) y 0,400 en LightGBM (IC 0,356 a 0,446)."
+    },
+    "ablacion": {
+      "titulo": "Ablación",
+      "texto": "En LightGBM, el modelo completo obtuvo un F1 de 0,933 (IC 0,920 a 0,946); la variante con mayor caída fue «sin derivadas» (-0,229). En el Isolation Forest del tablero, el F1 fue 0,405 (IC 0,370 a 0,440); con los hiperparámetros de Optuna fue 0,434."
+    },
+    "shap": {
+      "titulo": "Explicabilidad",
+      "texto": "Las cinco variables con mayor contribución media al riesgo de las solicitudes marcadas por el Isolation Forest fueron: Monto frente a su propio historial (Z) (0,363); Cuota estimada sobre capacidad residual (0,229); Cuota estimada sobre ingreso (0,192); Ingreso menos gastos mensuales (0,185); Monto solicitado sobre ingreso mensual (0,152). En LightGBM fueron: Días que tardó el funcionario en responder (1,265); Monto solicitado (1,231); Tasa de aprobación frente a sus pares (Z) (1,012); Tiempo de respuesta frente a sus pares (Z) (0,643); Tasa de excepciones frente a sus pares (Z) (0,558). La correlación de Spearman entre la importancia SHAP y la de permutación fue 0,13 en el Isolation Forest y 0,30 en LightGBM."
+    }
+  },
+  "entorno": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "sklearn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "shap": "0.54.1",
+    "lightgbm": "4.7.0",
+    "python": "3.13.18"
+  },
+  "friedman": {
+    "p_15": 3.542829351943721e-22,
+    "chi2_15": 136.4831038798498,
+    "cd_15": 6.7824605675305145,
+    "p_5": 1.2090318351810092e-07,
+    "chi2_5": 37.84,
+    "cd_5": 1.9288277551893116,
+    "grupos_5": [
+      [
+        "lightgbm",
+        "dbscan"
+      ],
+      [
+        "dbscan",
+        "z_base"
+      ],
+      [
+        "z_base",
+        "isolation_forest",
+        "autoencoder"
+      ]
+    ],
+    "rangos_5": {
+      "lightgbm": 1.0,
+      "dbscan": 2.0,
+      "z_base": 3.1,
+      "isolation_forest": 4.1,
+      "autoencoder": 4.8
+    },
+    "holm": [
+      {
+        "comparacion": "DBSCAN frente a Modelo base: valor Z ≥ 3",
+        "valor_p": 0.001953125,
+        "valor_p_holm": 0.01171875,
+        "significativa_holm": true,
+        "diferencia_mediana": 0.1087208245483321
+      },
+      {
+        "comparacion": "Isolation Forest frente a Modelo base: valor Z ≥ 3",
+        "valor_p": 0.005859375,
+        "valor_p_holm": 0.01171875,
+        "significativa_holm": true,
+        "diferencia_mediana": -0.07379815904086803
+      },
+      {
+        "comparacion": "Autoencoder frente a Modelo base: valor Z ≥ 3",
+        "valor_p": 0.001953125,
+        "valor_p_holm": 0.01171875,
+        "significativa_holm": true,
+        "diferencia_mediana": -0.0932729632652832
+      },
+      {
+        "comparacion": "DBSCAN frente a Isolation Forest",
+        "valor_p": 0.001953125,
+        "valor_p_holm": 0.01171875,
+        "significativa_holm": true,
+        "diferencia_mediana": 0.18717173987598132
+      },
+      {
+        "comparacion": "LightGBM frente a DBSCAN",
+        "valor_p": 0.001953125,
+        "valor_p_holm": 0.01171875,
+        "significativa_holm": true,
+        "diferencia_mediana": 0.30148153347456547
+      },
+      {
+        "comparacion": "LightGBM frente a Isolation Forest",
+        "valor_p": 0.001953125,
+        "valor_p_holm": 0.01171875,
+        "significativa_holm": true,
+        "diferencia_mediana": 0.48567075819786665
+      }
+    ]
+  },
+  "ic": {
+    "prueba": {
+      "z_base": {
+        "f1": 0.5278,
+        "f1_inf": 0.4829,
+        "f1_sup": 0.5703
+      },
+      "if_tablero": {
+        "f1": 0.381,
+        "f1_inf": 0.3245,
+        "f1_sup": 0.4364
+      },
+      "if_optuna": {
+        "f1": 0.4323,
+        "f1_inf": 0.3769,
+        "f1_sup": 0.4892
+      },
+      "dbscan": {
+        "f1": 0.6005,
+        "f1_inf": 0.5431,
+        "f1_sup": 0.6558
+      },
+      "autoencoder": {
+        "f1": 0.4511,
+        "f1_inf": 0.3955,
+        "f1_sup": 0.5075
+      },
+      "lightgbm": {
+        "f1": 0.9281,
+        "f1_inf": 0.9014,
+        "f1_sup": 0.9519
+      }
+    },
+    "diferencias": {
+      "if_tablero": {
+        "diferencia_f1": -0.1468,
+        "inf": -0.209,
+        "sup": -0.0887
+      },
+      "if_optuna": {
+        "diferencia_f1": -0.0955,
+        "inf": -0.1493,
+        "sup": -0.041
+      },
+      "dbscan": {
+        "diferencia_f1": 0.0727,
+        "inf": 0.0206,
+        "sup": 0.1283
+      },
+      "autoencoder": {
+        "diferencia_f1": -0.0767,
+        "inf": -0.1301,
+        "sup": -0.0236
+      },
+      "lightgbm": {
+        "diferencia_f1": 0.4003,
+        "inf": 0.3556,
+        "sup": 0.4465
+      }
+    }
+  },
+  "ablacion": {
+    "isolation_forest|completo": {
+      "f1": 0.4049,
+      "inf": 0.37,
+      "sup": 0.4399,
+      "dif": 0.0,
+      "p": 1.0
+    },
+    "isolation_forest|sin_derivadas": {
+      "f1": 0.2417,
+      "inf": 0.2093,
+      "sup": 0.274,
+      "dif": -0.1632,
+      "p": 0.001953125
+    },
+    "isolation_forest|con_nuevas": {
+      "f1": 0.4435,
+      "inf": 0.3998,
+      "sup": 0.4873,
+      "dif": 0.0386,
+      "p": 0.01953125
+    },
+    "isolation_forest|hiper_optuna": {
+      "f1": 0.434,
+      "inf": 0.3906,
+      "sup": 0.4773,
+      "dif": 0.0291,
+      "p": 0.005859375
+    },
+    "lightgbm|completo": {
+      "f1": 0.9328,
+      "inf": 0.9197,
+      "sup": 0.9459,
+      "dif": 0.0,
+      "p": 1.0
+    },
+    "lightgbm|sin_nuevas": {
+      "f1": 0.936,
+      "inf": 0.9185,
+      "sup": 0.9534,
+      "dif": 0.0032,
+      "p": 0.5234375
+    },
+    "lightgbm|sin_derivadas": {
+      "f1": 0.7037,
+      "inf": 0.6748,
+      "sup": 0.7325,
+      "dif": -0.2291,
+      "p": 0.001953125
+    },
+    "lightgbm|sin_seleccion": {
+      "f1": 0.946,
+      "inf": 0.9327,
+      "sup": 0.9593,
+      "dif": 0.0132,
+      "p": 0.0078125
+    },
+    "lightgbm|sin_balanceo": {
+      "f1": 0.9371,
+      "inf": 0.921,
+      "sup": 0.9533,
+      "dif": 0.0044,
+      "p": 0.2109375
+    },
+    "lightgbm|sin_optimizacion": {
+      "f1": 0.9323,
+      "inf": 0.9174,
+      "sup": 0.9472,
+      "dif": -0.0005,
+      "p": 0.80859375
+    }
+  },
+  "shap": {
+    "error_aditividad_if": 1.1007861289158427e-13,
+    "top5_if": [
+      [
+        "Monto frente a su propio historial (Z)",
+        0.3634203552889498
+      ],
+      [
+        "Cuota estimada sobre capacidad residual",
+        0.22888719101108174
+      ],
+      [
+        "Cuota estimada sobre ingreso",
+        0.19234119897121316
+      ],
+      [
+        "Ingreso menos gastos mensuales",
+        0.18511742519177143
+      ],
+      [
+        "Monto solicitado sobre ingreso mensual",
+        0.1521072096431023
+      ]
+    ],
+    "top5_lgb": [
+      [
+        "Días que tardó el funcionario en responder",
+        1.2649746002893318
+      ],
+      [
+        "Monto solicitado",
+        1.2306273177663298
+      ],
+      [
+        "Tasa de aprobación frente a sus pares (Z)",
+        1.0124739611961544
+      ],
+      [
+        "Tiempo de respuesta frente a sus pares (Z)",
+        0.6432379878578658
+      ],
+      [
+        "Tasa de excepciones frente a sus pares (Z)",
+        0.5582035596075574
+      ]
+    ],
+    "spearman_shap_perm": {
+      "Isolation Forest (tablero)": {
+        "spearman": 0.13076923076923078,
+        "valor_p": 0.5332474737633855,
+        "coinciden_top5": 2,
+        "coinciden_top10": 6
+      },
+      "LightGBM": {
+        "spearman": 0.29846641988365935,
+        "valor_p": 0.019470400752040633,
+        "coinciden_top5": 3,
+        "coinciden_top10": 7
+      }
+    },
+    "spearman_if_todas_perm": {
+      "spearman": -0.2538461538461539,
+      "valor_p": 0.22079018035439146,
+      "coinciden_top5": 0,
+      "coinciden_top10": 2
+    },
+    "spearman_if_lgb": 0.33384615384615385,
+    "comunes_top10": 4,
+    "top5_if_todas": [
+      [
+        "Monto frente a su propio historial (Z)",
+        0.16163827255786625
+      ],
+      [
+        "Estrato de la vivienda",
+        0.14018015737692863
+      ],
+      [
+        "Plazo solicitado (meses)",
+        0.12209994522143583
+      ],
+      [
+        "Razón monto/ingreso frente a sus pares (Z)",
+        0.12124457100262066
+      ],
+      [
+        "Ingreso mensual del solicitante",
+        0.11923385174133684
+      ]
+    ],
+    "n_marcadas_prueba": 235
+  },
+  "tablas_generadas": [
+    "ablacion.csv",
+    "ablacion_desbalance.csv",
+    "ablacion_fe.csv",
+    "ablacion_fe_por_particion.csv",
+    "columnas_excluidas.csv",
+    "dbscan_eps_kdistancia.csv",
+    "estabilidad_temporal.csv",
+    "estabilidad_temporal_contrastes.csv",
+    "friedman_rangos.csv",
+    "friedman_resumen.csv",
+    "ic_diferencias_prueba.csv",
+    "ic_prueba.csv",
+    "ic_validacion.csv",
+    "importancia_shap_vs_permutacion.csv",
+    "importancia_variables.csv",
+    "informacion_mutua_entrenamiento.csv",
+    "ingenieria_caracteristicas.csv",
+    "matrices_confusion_prueba.csv",
+    "metricas_por_clase_prueba.csv",
+    "metricas_por_particion.csv",
+    "metricas_por_tipo_prueba.csv",
+    "modelos_finales_prueba.csv",
+    "nemenyi_valores_p_15_modelos.csv",
+    "nemenyi_valores_p_5_modelos.csv",
+    "optuna_espacio_busqueda.csv",
+    "optuna_mejores_valores.csv",
+    "optuna_pruebas.csv",
+    "particion_entrenamiento_prueba.csv",
+    "replicas_f1.csv",
+    "replicas_resumen.csv",
+    "replicas_wilcoxon_hipotesis.csv",
+    "resultados_funcionario.csv",
+    "resultados_funcionario_fuera_de_muestra.csv",
+    "resultados_prueba.csv",
+    "resumen_modelos.csv",
+    "resumen_validacion.csv",
+    "robustez_semilla_particion.csv",
+    "robustez_semilla_particion_contrastes.csv",
+    "robustez_semilla_particion_resumen.csv",
+    "segmentos_contrastes.csv",
+    "segmentos_producto_region.csv",
+    "sensibilidad_contaminacion.csv",
+    "shap_casos_individuales.csv",
+    "variables_retenidas.csv",
+    "wilcoxon_holm.csv",
+    "wilcoxon_particiones.csv",
+    "z_aprobacion_atipicos.csv"
+  ],
+  "figuras_generadas": [
+    "fig_obj4_ablacion.png",
+    "fig_obj4_cd_diagrama.png",
+    "fig_obj4_cd_diagrama_15.png",
+    "fig_obj4_ic_f1.png",
+    "fig_obj4_importancia_comparada.png",
+    "fig_obj4_shap_casos.png",
+    "fig_obj4_shap_dependencia.png",
+    "fig_obj4_shap_resumen_if.png"
+  ]
+}

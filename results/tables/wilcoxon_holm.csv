@@ -1,0 +1,7 @@
+﻿comparacion,modelo_a,modelo_b,diferencia_mediana,estadistico,valor_p,particiones_a_mayor,particiones,valor_p_holm,significativa_holm
+DBSCAN frente a Modelo base: valor Z ≥ 3,dbscan,z_base,0.1087208245483321,0.0,0.001953125,10,10,0.01171875,True
+Isolation Forest frente a Modelo base: valor Z ≥ 3,isolation_forest,z_base,-0.07379815904086803,2.0,0.005859375,1,10,0.01171875,True
+Autoencoder frente a Modelo base: valor Z ≥ 3,autoencoder,z_base,-0.0932729632652832,0.0,0.001953125,0,10,0.01171875,True
+DBSCAN frente a Isolation Forest,dbscan,isolation_forest,0.18717173987598132,0.0,0.001953125,10,10,0.01171875,True
+LightGBM frente a DBSCAN,lightgbm,dbscan,0.30148153347456547,0.0,0.001953125,10,10,0.01171875,True
+LightGBM frente a Isolation Forest,lightgbm,isolation_forest,0.48567075819786665,0.0,0.001953125,10,10,0.01171875,True

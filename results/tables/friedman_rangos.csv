@@ -1,0 +1,16 @@
+﻿modelo,clave,rango_medio_15_modelos,rango_medio_5_modelos,f1_anomalia_media_validacion
+CatBoost,catboost,2.2,,0.9308541723307086
+LightGBM,lightgbm,2.25,1.0,0.9327855704848662
+XGBoost,xgboost,2.35,,0.9302525613564286
+Bosque aleatorio,bosque,3.3,,0.9238824328585398
+Máquina de soporte vectorial (RBF),svm,5.3,,0.8943105784473173
+Red neuronal (MLP),mlp,6.1,,0.8694643766067222
+Árbol de decisión,arbol,6.6,,0.8637281765665594
+K vecinos más cercanos,knn,7.9,,0.8167364898511419
+Regresión logística (Ridge),logistica_l2,9.3,,0.709128686400904
+Regresión logística (Lasso),logistica_l1,9.7,,0.707118074837154
+DBSCAN,dbscan,11.0,2.0,0.6290704058249783
+Modelo base: valor Z ≥ 3,z_base,12.1,3.1,0.5261992391749543
+Isolation Forest,isolation_forest,13.1,4.1,0.4565324571603961
+Autoencoder,autoencoder,13.8,4.8,0.43109081784900727
+Base ingenuo (clase mayoritaria),base_ingenuo,15.0,,0.0

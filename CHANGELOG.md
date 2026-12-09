@@ -1,6 +1,18 @@
 # Registro de cambios
 
-## Posterior a v0.3 (rama `main`)
+## v1.0 — Entrega final (ACA 3)
+
+### Objetivo 4: inferencia estadística, explicabilidad y recomendaciones
+- Cuaderno `04_objetivo4_inferencia_explicabilidad.ipynb` y módulo `src/inferencia.py` (nuevos): prueba de Friedman con corrección de Iman y Davenport, prueba de Nemenyi y diagrama de diferencia crítica (15 modelos y 5 modelos centrales) sobre `results/tables/metricas_por_particion.csv`; contrastes de Wilcoxon con corrección de Holm; intervalos de confianza del 95 % (t en validación, bootstrap de 2.000 remuestreos en prueba, con diferencias pareadas); ablación (Isolation Forest del tablero con 4 variantes y LightGBM con 6, con intervalos) en `results/tables/ablacion.csv`; valores SHAP del Isolation Forest del tablero y de LightGBM, gráficas de dependencia de las tres variables principales, explicación de cuatro solicitudes individuales e importancia por permutación.
+- Salidas nuevas: `results/tables/` (friedman_resumen, friedman_rangos, nemenyi_valores_p_*, wilcoxon_holm, ic_prueba, ic_diferencias_prueba, ic_validacion, ablacion, importancia_variables, importancia_shap_vs_permutacion, shap_casos_individuales, modelos_finales_prueba), `docs/figuras/fig_obj4_*`, `results/resultados_obj4.json` y `docs/tablas/tabla_bitacora_decisiones_obj4.csv`.
+- `models/model_card.md`: ficha del modelo del tablero (Isolation Forest sin etiquetas) y de LightGBM como contraste.
+- `README.md`: entorno de ejecución (versiones), tiempo de ajuste por modelo, cómo regenerar todas las tablas y figuras del informe y cuaderno 04.
+- `src/figura_fases.py`: las seis fases figuran como completadas.
+- Resultado que se reporta tal como salió: el Isolation Forest del tablero obtuvo un F1 de 0,381 en la prueba, significativamente menor que el del modelo base de valor Z (0,528); DBSCAN lo superó en 0,073 (IC 0,021 a 0,128); las variables derivadas son el factor decisivo de la ablación.
+- Informe: nuevo apartado 8.8 (reemplaza al antiguo «Hallazgos del objetivo 1…», cuyo contenido pasó a la discusión y las conclusiones), capítulos Discusión y Conclusiones y trabajo futuro, y anexos M y N.
+- Los cuadernos 01 a 03 conservan su sello interno de versión (v0.2 y v0.3); su código y sus resultados no cambiaron, salvo la sección 14.1 del cuaderno 02.
+
+### Incluido desde la rama `main` tras v0.3 (ajustes por la revisión del profesor al ACA 2)
 
 - Ajustes por la revisión del profesor al ACA 2: nueva sección 14.1 del cuaderno 02 (sensibilidad de la comparación a la semilla de la partición 70/30: 30 particiones, con hiperparámetros fijos y reajustados con Optuna para Isolation Forest y DBSCAN); función `evaluar_semilla_particion` en `src/modelado.py`; tablas `robustez_semilla_particion*.csv` y figura `fig_obj2_robustez_particion.png`; el cuaderno 02 pasa a durar unos 60 minutos.
 - Tablero de cinco páginas construido en Power BI Desktop con las tablas de `data/dashboard/`; capturas de cada página en `dashboard/capturas/`.

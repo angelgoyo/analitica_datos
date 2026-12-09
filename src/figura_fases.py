@@ -17,7 +17,7 @@ FASES = [
     ("3. Preparación\nde los datos", "Objetivo 1", True),
     ("4. Modelado", "Objetivo 2", True),
     ("5. Evaluación", "Objetivo 2", True),
-    ("6. Despliegue\n(prototipo)", "Objetivos 3 y 4", "parcial"),
+    ("6. Despliegue\n(prototipo)", "Objetivos 3 y 4", True),
 ]
 
 

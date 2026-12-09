@@ -1,0 +1,87 @@
+﻿modelo,variable,descripcion,importancia_shap,rango_shap,shap_media_abs_todas,perm_caida_auc_pr,rango_permutacion
+Isolation Forest (tablero),z_monto_vs_historial_func,Monto frente a su propio historial (Z),0.3634203552889498,1,0.16163827255786625,0.021672479112822562,7
+Isolation Forest (tablero),razon_cuota_capacidad,Cuota estimada sobre capacidad residual,0.22888719101108174,2,0.09373618314565031,0.03354874885841306,5
+Isolation Forest (tablero),razon_cuota_ingreso,Cuota estimada sobre ingreso,0.19234119897121316,3,0.10215370224984759,0.03438423771256542,4
+Isolation Forest (tablero),capacidad_residual,Ingreso menos gastos mensuales,0.18511742519177143,4,0.07415919437775675,-0.04163811999380106,25
+Isolation Forest (tablero),razon_monto_ingreso,Monto solicitado sobre ingreso mensual,0.1521072096431023,5,0.0929235934761821,0.022933375300188442,6
+Isolation Forest (tablero),ingreso_mensual,Ingreso mensual del solicitante,0.13625557922324974,6,0.11923385174133684,-0.03312424760652288,24
+Isolation Forest (tablero),razon_gasto_ingreso,Gastos sobre ingreso,0.11850573660296079,7,0.0971196162489133,-0.03112984250103874,23
+Isolation Forest (tablero),plazo_solicitado_meses,Plazo solicitado (meses),0.11698238735666772,8,0.12209994522143583,-0.00285346261110313,17
+Isolation Forest (tablero),cuota_estimada,Cuota mensual estimada,0.11687919036620932,9,0.09864247885835993,0.00817839663306169,8
+Isolation Forest (tablero),monto_solicitado,Monto solicitado,0.11609906907307328,10,0.08376704603780002,0.0049454313269316486,10
+Isolation Forest (tablero),z_pares_tasa_excepciones,Tasa de excepciones frente a sus pares (Z),0.10008533830376197,11,0.08280872389165882,0.06637719723110479,2
+Isolation Forest (tablero),gastos_mensuales,Gastos mensuales del solicitante,0.08026963035633981,12,0.09833032929236983,-0.01662088131399312,21
+Isolation Forest (tablero),z_pares_tasa_aprobacion,Tasa de aprobación frente a sus pares (Z),0.07931541911481715,13,0.11791293556590733,0.05391453482248047,3
+Isolation Forest (tablero),z_pares_razon_monto,Razón monto/ingreso frente a sus pares (Z),0.06747308726757456,14,0.12124457100262066,-0.009494576448349524,18
+Isolation Forest (tablero),z_pares_monto,Monto promedio frente a sus pares (Z),0.06260061495580736,15,0.10319085927160877,-0.012130474948802327,20
+Isolation Forest (tablero),tiempo_respuesta_dias,Días que tardó el funcionario en responder,0.05856404796358063,16,0.08210998491330757,0.06855147864917294,1
+Isolation Forest (tablero),score_crediticio,Score crediticio,0.04592803731883388,17,0.10485852701645161,-0.0019985174690612005,15
+Isolation Forest (tablero),antiguedad_laboral,Antigüedad laboral,0.04360927106909358,18,0.10549554802938797,0.0001512455385364042,12
+Isolation Forest (tablero),anio,Año de la solicitud,0.03845408375521479,19,0.10243052195303137,0.0009673568497157059,11
+Isolation Forest (tablero),numero_creditos_vigentes,Número de créditos vigentes,0.03407685131401008,20,0.10016237749270554,-0.011988571111885515,19
+Isolation Forest (tablero),estrato_vivienda,Estrato de la vivienda,0.03348556637238282,21,0.14018015737692863,-0.017574431365549193,22
+Isolation Forest (tablero),nivel_endeudamiento,Nivel de endeudamiento,0.0320614183137221,22,0.11721496031785342,-0.0027638192086873346,16
+Isolation Forest (tablero),z_pares_tiempo,Tiempo de respuesta frente a sus pares (Z),0.02946103430436196,23,0.0917702857254866,0.0055974539380845845,9
+Isolation Forest (tablero),historial_mora_dias,Días de mora en el historial,0.028064093371804818,24,0.08570441174627198,-0.0017722033514630641,14
+Isolation Forest (tablero),edad,Edad del solicitante,0.020186786845565227,25,0.10396054224292456,-0.0008912243629491057,13
+LightGBM,tiempo_respuesta_dias,Días que tardó el funcionario en responder,1.2649746002893318,1,1.2649746002893318,0.31603933222778596,1
+LightGBM,monto_solicitado,Monto solicitado,1.2306273177663298,2,1.2306273177663298,0.0484200866180178,3
+LightGBM,z_pares_tasa_aprobacion,Tasa de aprobación frente a sus pares (Z),1.0124739611961544,3,1.0124739611961544,0.142768830816285,2
+LightGBM,z_pares_tiempo,Tiempo de respuesta frente a sus pares (Z),0.6432379878578658,4,0.6432379878578658,-0.000604239634787862,54
+LightGBM,z_pares_tasa_excepciones,Tasa de excepciones frente a sus pares (Z),0.5582035596075574,5,0.5582035596075574,0.010079683108897685,6
+LightGBM,tipo_producto_financiero_Consumo,tipo producto financiero Consumo,0.4562637682356473,6,0.4562637682356473,0.010487829596337784,5
+LightGBM,razon_monto_ingreso,Monto solicitado sobre ingreso mensual,0.4197931234084592,7,0.4197931234084592,0.010772206857789901,4
+LightGBM,razon_cuota_ingreso,Cuota estimada sobre ingreso,0.3766076499321424,8,0.3766076499321424,0.006929961165115772,7
+LightGBM,z_monto_vs_historial_func,Monto frente a su propio historial (Z),0.36260353186115823,9,0.36260353186115823,0.0011160541263766088,12
+LightGBM,ratio_monto_vs_roll5,Monto frente al promedio de sus 5 solicitudes anteriores,0.26540230634143885,10,0.26540230634143885,-0.0005368025724042491,52
+LightGBM,garantias_ofrecidas_Inmueble,garantias ofrecidas Inmueble,0.24432178054731876,11,0.24432178054731876,0.0006456911716076874,13
+LightGBM,roll10_aprob_func,Tasa de aprobación en sus 10 solicitudes anteriores,0.2111838244506441,12,0.2111838244506441,-0.0007831345464261563,61
+LightGBM,cuota_estimada,Cuota mensual estimada,0.1868882494361021,13,0.1868882494361021,-0.0006810267441680562,59
+LightGBM,gastos_mensuales,Gastos mensuales del solicitante,0.17435159441125556,14,0.17435159441125556,0.0018393795303385918,10
+LightGBM,ingreso_mensual,Ingreso mensual del solicitante,0.13704748975466807,15,0.13704748975466807,0.002578790762379923,9
+LightGBM,razon_cuota_capacidad,Cuota estimada sobre capacidad residual,0.12532183505526212,16,0.12532183505526212,-0.00012028803468056015,42
+LightGBM,historial_mora_dias,Días de mora en el historial,0.11895691477269489,17,0.11895691477269489,8.764709165163254e-05,23
+LightGBM,score_crediticio,Score crediticio,0.11760160161923264,18,0.11760160161923264,-0.0006200629235247668,56
+LightGBM,plazo_solicitado_meses,Plazo solicitado (meses),0.11656579518748289,19,0.11656579518748289,9.739229211593869e-05,22
+LightGBM,tipo_producto_financiero_Libre inversión,tipo producto financiero Libre inversión,0.11647345366058778,20,0.11647345366058778,0.00465708223274075,8
+LightGBM,z_pares_monto,Monto promedio frente a sus pares (Z),0.11218929582494878,21,0.11218929582494878,0.0005150227827035003,14
+LightGBM,z_pares_razon_monto,Razón monto/ingreso frente a sus pares (Z),0.0974440592755004,22,0.0974440592755004,0.000507472688935029,15
+LightGBM,canal_solicitud_Digital,canal solicitud Digital,0.09180959984393693,23,0.09180959984393693,-3.084503347314804e-05,38
+LightGBM,razon_gasto_ingreso,Gastos sobre ingreso,0.08901936726409389,24,0.08901936726409389,-0.0006119227420602113,55
+LightGBM,roll5_monto_func,Monto promedio de sus 5 solicitudes anteriores,0.08494504601677827,25,0.08494504601677827,0.0012362028383194445,11
+LightGBM,dias_desde_prev_func,Días desde su solicitud anterior,0.08281469268838743,26,0.08281469268838743,0.000388001094329038,16
+LightGBM,antiguedad_laboral,Antigüedad laboral,0.0794106160852549,27,0.0794106160852549,0.0003597113649899342,17
+LightGBM,edad,Edad del solicitante,0.07644580305848055,28,0.07644580305848055,-0.0006233266961482187,57
+LightGBM,roll10_excep_func,Tasa de excepciones en sus 10 solicitudes anteriores,0.06987633251182615,29,0.06987633251182615,-0.00013372032576659533,43
+LightGBM,dia_semana,Día de la semana,0.065902224796333,30,0.065902224796333,-0.00013848057429575178,44
+LightGBM,nivel_endeudamiento,Nivel de endeudamiento,0.0652965536564173,31,0.0652965536564173,-0.0007153663873522787,60
+LightGBM,lag1_monto_func,Monto de la solicitud anterior del funcionario,0.06509041309340595,32,0.06509041309340595,-0.0005434609233189835,53
+LightGBM,mes_cos,Mes del año (coseno),0.05594159775557429,33,0.05594159775557429,-0.0003755800043375723,51
+LightGBM,estrato_vivienda,Estrato de la vivienda,0.05018812876257348,34,0.05018812876257348,-0.0003067952081118763,50
+LightGBM,capacidad_residual,Ingreso menos gastos mensuales,0.05016923186084433,35,0.05016923186084433,-0.0006303150740952779,58
+LightGBM,numero_creditos_vigentes,Número de créditos vigentes,0.04530498027461807,36,0.04530498027461807,6.823100981410147e-05,24
+LightGBM,segmento_cliente_Recurrente,segmento cliente Recurrente,0.041185376169082764,37,0.041185376169082764,-0.00026851277613739735,48
+LightGBM,anio,Año de la solicitud,0.029936563488322937,38,0.029936563488322937,-0.00015805858286777053,45
+LightGBM,mes_sin,Mes del año (seno),0.02958369471622974,39,0.02958369471622974,-0.0002974286122060077,49
+LightGBM,estado_civil_Soltero,estado civil Soltero,0.028111786829532952,40,0.028111786829532952,5.9494846825192126e-05,25
+LightGBM,garantias_ofrecidas_Ninguna,garantias ofrecidas Ninguna,0.026508318357927056,41,0.026508318357927056,3.4541104415053427e-05,29
+LightGBM,estado_civil_Divorciado,estado civil Divorciado,0.025464820892963553,42,0.025464820892963553,2.203109441010209e-05,31
+LightGBM,tipo_empleo_Formal,tipo empleo Formal,0.02503432721658225,43,0.02503432721658225,-2.275118358989747e-05,37
+LightGBM,segmento_cliente_Preferencial,segmento cliente Preferencial,0.02202696083141461,44,0.02202696083141461,0.00013900376837436835,20
+LightGBM,trimestre,Trimestre,0.01626459711466765,45,0.01626459711466765,-0.00016498099170794144,46
+LightGBM,region_Eje Cafetero,region Eje Cafetero,0.015244536126554705,46,0.015244536126554705,2.944743025912189e-06,34
+LightGBM,segmento_cliente_Nuevo,segmento cliente Nuevo,0.012839064341758974,47,0.012839064341758974,0.00012450525114409138,21
+LightGBM,tipo_empleo_Independiente,tipo empleo Independiente,0.012651541423462403,48,0.012651541423462403,0.00017136386410729899,18
+LightGBM,canal_solicitud_Asesor comercial,canal solicitud Asesor comercial,0.011167144081684465,49,0.011167144081684465,0.00016258118315732873,19
+LightGBM,tipo_empleo_Privado,tipo empleo Privado,0.010979174925227363,50,0.010979174925227363,-0.00010488943260011929,41
+LightGBM,historial_crediticio_Regular,historial crediticio Regular,0.010858263478895881,51,0.010858263478895881,-6.262431890555754e-05,40
+LightGBM,excepciones_politicas_internas_No,excepciones politicas internas No,0.009771508095710259,52,0.009771508095710259,5.523328502057279e-05,26
+LightGBM,excepciones_politicas_internas_Sí,excepciones politicas internas Sí,0.0077073413094164425,53,0.0077073413094164425,1.741696710737539e-05,32
+LightGBM,propiedad_vivienda_No,propiedad vivienda No,0.007560292266941172,54,0.007560292266941172,4.231522803241905e-05,28
+LightGBM,estado_aprobacion_En estudio,estado aprobacion En estudio,0.006596950029468844,55,0.006596950029468844,-5.485448381929992e-05,39
+LightGBM,fin_de_mes,Solicitud en los últimos días del mes,0.005290715431630975,56,0.005290715431630975,2.42621087200634e-05,30
+LightGBM,genero_Femenino,genero Femenino,0.005274075594029311,57,0.005274075594029311,-0.00021507135778069396,47
+LightGBM,garantias_ofrecidas_Codeudor,garantias ofrecidas Codeudor,0.004760830371117216,58,0.004760830371117216,4.423451402908451e-05,27
+LightGBM,nivel_educativo_Posgrado,nivel educativo Posgrado,0.0016728783323968627,59,0.0016728783323968627,-9.582149400166884e-07,36
+LightGBM,historial_crediticio_Bueno,historial crediticio Bueno,0.0011021445584406674,60,0.0011021445584406674,1.6444150249417255e-05,33
+LightGBM,estado_civil_Viudo,estado civil Viudo,6.291176325313394e-06,61,6.291176325313394e-06,0.0,35
